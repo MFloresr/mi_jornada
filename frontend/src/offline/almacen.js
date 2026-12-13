@@ -2,6 +2,8 @@
 // Si el navegador no deja usar IndexedDB (modo privado, por ejemplo), usa la memoria: la app sigue
 // funcionando, pero lo pendiente se pierde al cerrarla.
 
+import { esDemo } from "../demo/session.js";
+
 const BD = "mi-jornada";
 const VERSION = 1;
 
@@ -42,7 +44,8 @@ async function transaccion(nombre, modo, accion) {
 
 /** Prueba IndexedDB; si falla, pasa a memoria para siempre (en esta visita) */
 async function conFallback(conBD, enMemoria) {
-  if (!usarMemoria) {
+  // La demo nunca escribe en la base del dispositivo: ahí está lo de las cuentas reales
+  if (!usarMemoria && !esDemo()) {
     try {
       return await conBD();
     } catch {

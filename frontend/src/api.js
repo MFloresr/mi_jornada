@@ -1,5 +1,6 @@
 // src/api.js
 import axios from "axios";
+import { esDemo } from "./demo/session";
 import { marcarConexion } from "./offline/red";
 
 function getCookie(name) {
@@ -29,6 +30,12 @@ api.interceptors.request.use((config) => {
     if (!config.headers) config.headers = {};
     config.headers["X-CSRFToken"] = csrftoken;
   }
+  return config;
+});
+
+// Modo demo: la petición se resuelve en el navegador y no sale hacia el servidor
+api.interceptors.request.use(async (config) => {
+  if (esDemo()) config.adapter = (await import("./demo/servidor.js")).demoAdapter;
   return config;
 });
 

@@ -7,8 +7,8 @@ El proyecto está desarrollado con un backend Django y una interfaz frontend
 Vue, e incluye autenticación, dashboard, calendario, una API REST y un
 asistente de IA para registrar jornadas escribiendo en lenguaje natural.
 
-**Demo en línea:** https://mi-jornada-ashy.vercel.app — pulsa «Probar la demo» para
-entrar sin registrarte con una cuenta ficticia que ya tiene semanas de datos de ejemplo.
+**Demo en línea:** https://mi-jornada-ashy.vercel.app — pulsa «Probar demo (15 min)» para
+entrar sin registrarte, con semanas de datos inventados que se quedan en tu navegador.
 
 > Estado: funcional y desplegado en producción; en mejora continua.
 
@@ -24,7 +24,7 @@ entrar sin registrarte con una cuenta ficticia que ya tiene semanas de datos de 
 </p>
 <p align="center">
   <img src="docs/capturas/registros.png" width="420" alt="Listado de registros con filtros por mes y lugar">
-  <img src="docs/capturas/login.png" width="420" alt="Pantalla de acceso con el botón Probar la demo">
+  <img src="docs/capturas/login.png" width="420" alt="Pantalla de acceso con el botón para probar la demo">
 </p>
 
 ## Funcionalidades
@@ -378,13 +378,21 @@ Mi Jornada es una PWA: se puede instalar desde el navegador (Perfil → «Instal
 - Pruebas de la cola: `npm test` en `frontend/`.
 - Al desplegar hay que aplicar la migración `0005_registro_client_id`.
 
-## Cuenta de demostración
+## Demo de 15 minutos
 
-Cualquiera puede probar la aplicación con el botón «Probar la demo» (o entrando en `/?demo=1`).
-Es una cuenta ficticia con unas 5 semanas de registros de ejemplo que se regeneran sola si
-nadie la ha usado en la última hora. No puede pedir recuperación de contraseña, no tiene
-permisos de administración y tiene su propio límite diario de uso del asistente de IA
-(`IA_LIMITE_DEMO`). Para regenerarla a mano: `python manage.py preparar_demo`.
+El botón «Probar demo (15 min)» (o entrar en `/?demo=1`) abre la app con datos inventados, sin registro.
+Todo ocurre en el navegador de quien la prueba: un adaptador de axios responde en lugar de la API, así que
+**no sale ninguna petición al servidor** y cada visitante tiene sus propios datos.
+
+- Una barra muestra el tiempo que queda, con «Reiniciar datos» y «Salir de la demo». Al acabar se borran los datos.
+- Los datos viven en `sessionStorage` (recargar no reinicia el reloj). La demo no escribe en IndexedDB, así que
+  no toca la copia local ni los cambios pendientes de una cuenta real.
+- El asistente está **imitado**: entiende frases sencillas, sin llamar a ningún modelo de IA.
+- Código en `frontend/src/demo/`; pruebas con `npm test`.
+
+El servidor conserva la cuenta de ejemplo compartida (`demo@example.com`), que ya no usa el botón. Se
+regenera sola y tiene su propio límite de uso del asistente (`IA_LIMITE_DEMO`); también se puede regenerar
+con `python manage.py preparar_demo`.
 
 ## Autor
 

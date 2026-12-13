@@ -22,7 +22,7 @@ const inicial = computed(() => (estado.usuario?.nombre || "?").charAt(0).toUpper
 <template>
   <div class="min-h-dvh md:flex">
     <!-- Barra lateral (escritorio) -->
-    <aside class="sticky top-0 hidden h-dvh w-60 shrink-0 flex-col gap-7 border-r border-base-300 bg-base-100 px-4 py-7 md:flex">
+    <aside class="sticky top-[var(--demo-alto,0px)] hidden h-[calc(100dvh-var(--demo-alto,0px))] w-60 shrink-0 flex-col gap-7 border-r border-base-300 bg-base-100 px-4 py-7 md:flex">
       <div class="px-2"><Logo /></div>
       <nav aria-label="Navegación principal" class="flex flex-col gap-1">
         <a
