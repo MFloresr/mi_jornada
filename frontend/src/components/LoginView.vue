@@ -225,11 +225,13 @@
               <div class="my-5 flex items-center gap-3 text-[13px] text-base-content/50" aria-hidden="true">
                 <span class="h-px flex-1 bg-base-300" />o<span class="h-px flex-1 bg-base-300" />
               </div>
-              <button type="button" class="btn btn-outline h-12 w-full text-base" :disabled="loading" @click="entrarDemo">
-                Probar la demo
-              </button>
+              <!-- Enlace normal: la demo arranca con una carga completa de la página -->
+              <a :href="DEMO_URL" class="btn btn-outline btn-primary h-12 w-full bg-primary/5 text-base hover:bg-primary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>
+                Probar demo (15 min)
+              </a>
               <p class="mt-2 text-center text-[13px] text-base-content/60">
-                Cuenta de ejemplo con datos ficticios. Lo que cambies se borra solo.
+                Sin registro y con datos ficticios.
               </p>
             </template>
           </div>
@@ -246,8 +248,9 @@
 <script setup>
 import Icono from "./Icono.vue";
 import Logo from "./Logo.vue";
-import { onMounted, reactive, ref } from "vue";
+import { reactive, ref } from "vue";
 import api from "../api";
+import { DEMO_URL } from "../demo/session";
 
 const emit = defineEmits(["logged-in"]);
 
@@ -314,27 +317,6 @@ const onSubmit = async () => {
     loading.value = false;
   }
 };
-
-/* ---------- Cuenta de demostración pública (los datos se regeneran en el servidor) ---------- */
-const DEMO = { email: "demo@example.com", password: "demo-mi-jornada" };
-
-const entrarDemo = async () => {
-  modo.value = "login";
-  limpiarErrores();
-  email.value = DEMO.email;
-  password.value = DEMO.password;
-  await onSubmit();
-};
-
-// /?demo=1 entra directamente con la cuenta demo (enlace del portfolio)
-onMounted(() => {
-  const url = new URL(window.location.href);
-  if (url.searchParams.has("demo")) {
-    url.searchParams.delete("demo");
-    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
-    entrarDemo();
-  }
-});
 
 /* ---------- Recuperar contraseña ---------- */
 const onRecuperar = async () => {

@@ -4,14 +4,15 @@
 // Solo guarda la propia app (HTML, JS, CSS, iconos y tipografías). Los datos de la persona NO pasan
 // por aquí: los guarda la app en IndexedDB y se borran al cerrar sesión.
 
-const VERSION = "298e0df580";
+const VERSION = "fac7b0e66c";
 const CACHE = `mi-jornada-${VERSION}`;
 const CACHE_FUENTES = "mi-jornada-fuentes";
 const PRECACHE = [
   "/",
   "/static/favicon.svg",
-  "/static/assets/index-C-HrGWj4.css",
-  "/static/assets/index-DxlCvCD1.js",
+  "/static/assets/index-BEzePUf_.css",
+  "/static/assets/index-BbLNXsBq.js",
+  "/static/assets/servidor-g1ssrs0G.js",
   "/static/icons/apple-touch-icon.png",
   "/static/icons/icon-192.png",
   "/static/icons/icon-512.png",

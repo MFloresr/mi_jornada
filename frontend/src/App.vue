@@ -1,6 +1,8 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import AppShell from "./components/AppShell.vue";
+import DemoBanner from "./components/DemoBanner.vue";
+import DemoExpired from "./components/DemoExpired.vue";
 import LoginView from "./components/LoginView.vue";
 import RegistroSheet from "./components/RegistroSheet.vue";
 import ResetPasswordView from "./components/ResetPasswordView.vue";
@@ -9,6 +11,7 @@ import EstadisticasView from "./views/EstadisticasView.vue";
 import HoyView from "./views/HoyView.vue";
 import PerfilView from "./views/PerfilView.vue";
 import RegistrosView from "./views/RegistrosView.vue";
+import { demo } from "./demo/session";
 import { comprobarSesion, estado, iniciarSincronizacionAutomatica } from "./store";
 
 // Enlace del email de recuperación: /reset-password/<token>/
@@ -58,36 +61,41 @@ onBeforeUnmount(() => window.removeEventListener("hashchange", alCambiarHash));
 </script>
 
 <template>
-  <ResetPasswordView v-if="resetToken" :token="resetToken" />
+  <div :style="demo.fase !== 'off' ? '--demo-alto: 3rem' : undefined">
+    <DemoBanner v-if="demo.fase !== 'off'" />
+    <DemoExpired v-if="demo.fase === 'caducada'" />
 
-  <div v-else-if="estado.comprobandoSesion" class="flex min-h-dvh items-center justify-center" aria-busy="true">
-    <span class="loading loading-spinner loading-lg text-primary" aria-label="Cargando"></span>
-  </div>
+    <ResetPasswordView v-if="resetToken" :token="resetToken" />
 
-  <LoginView v-else-if="!estado.usuario" @logged-in="comprobarSesion" />
+    <div v-else-if="estado.comprobandoSesion" class="flex min-h-dvh items-center justify-center" aria-busy="true">
+      <span class="loading loading-spinner loading-lg text-primary" aria-label="Cargando"></span>
+    </div>
 
-  <AppShell v-else :vista="vista" @nuevo="abrirRegistro()">
-    <component
-      :is="componenteVista"
-      :oscuro="oscuro"
-      @editar="abrirRegistro"
-      @nuevo="abrirRegistro"
-      @cambiar-tema="cambiarTema"
-    />
-    <RegistroSheet :abierta="hojaAbierta" :registro="registroHoja" @cerrar="hojaAbierta = false" />
-  </AppShell>
+    <LoginView v-else-if="!estado.usuario" @logged-in="comprobarSesion" />
 
-  <!-- Avisos -->
-  <div class="pointer-events-none fixed inset-x-0 top-4 z-[60] flex justify-center px-4" aria-live="polite">
-    <Transition name="hoja">
-      <p
-        v-if="estado.aviso"
-        class="pointer-events-auto rounded-full px-5 py-3 text-sm font-semibold shadow-lg"
-        :class="estado.aviso.tipo === 'error' ? 'bg-error text-error-content' : 'bg-neutral text-neutral-content'"
-        :role="estado.aviso.tipo === 'error' ? 'alert' : 'status'"
-      >
-        {{ estado.aviso.texto }}
-      </p>
-    </Transition>
+    <AppShell v-else :vista="vista" @nuevo="abrirRegistro()">
+      <component
+        :is="componenteVista"
+        :oscuro="oscuro"
+        @editar="abrirRegistro"
+        @nuevo="abrirRegistro"
+        @cambiar-tema="cambiarTema"
+      />
+      <RegistroSheet :abierta="hojaAbierta" :registro="registroHoja" @cerrar="hojaAbierta = false" />
+    </AppShell>
+
+    <!-- Avisos -->
+    <div class="pointer-events-none fixed inset-x-0 top-[calc(var(--demo-alto,0px)+1rem)] z-[60] flex justify-center px-4" aria-live="polite">
+      <Transition name="hoja">
+        <p
+          v-if="estado.aviso"
+          class="pointer-events-auto rounded-full px-5 py-3 text-sm font-semibold shadow-lg"
+          :class="estado.aviso.tipo === 'error' ? 'bg-error text-error-content' : 'bg-neutral text-neutral-content'"
+          :role="estado.aviso.tipo === 'error' ? 'alert' : 'status'"
+        >
+          {{ estado.aviso.texto }}
+        </p>
+      </Transition>
+    </div>
   </div>
 </template>

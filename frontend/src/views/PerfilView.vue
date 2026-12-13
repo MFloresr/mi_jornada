@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, ref } from "vue";
 import Icono from "../components/Icono.vue";
+import { esDemo } from "../demo/session";
 import { avisar, cerrarSesion, descartarRechazada, estado, guardarSueldo, reintentarRechazada, sincronizar } from "../store";
 import { red } from "../offline/red";
 import { instalarApp, pwa } from "../pwa";
@@ -149,7 +150,10 @@ async function enviarSueldo() {
         </div>
         <button class="btn btn-sm h-10 rounded-full" :disabled="red.sinConexion || !estado.pendientes || estado.sincronizando" @click="sincronizar()">Enviar ahora</button>
       </div>
-      <p class="text-sm text-base-content/70">
+      <p v-if="esDemo()" class="text-sm text-base-content/70">
+        Estás en la demo: los datos son ficticios, se quedan en este navegador y no se envían a ningún sitio.
+      </p>
+      <p v-else class="text-sm text-base-content/70">
         {{ estado.pendientes ? `Hay ${cambios(estado.pendientes)} guardados en este dispositivo sin enviar.` : "Todo está enviado al servidor." }}
         Sin conexión puedes fichar y guardar registros: se envían solos al volver.
       </p>

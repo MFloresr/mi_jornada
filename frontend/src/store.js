@@ -5,6 +5,7 @@
 // "lo último que mandó el servidor" más "lo que aún no se ha enviado".
 import { reactive } from "vue";
 import api from "./api";
+import { esDemo, salirDemo } from "./demo/session";
 import * as almacen from "./offline/almacen";
 import { aplicar, aplicarPlan, describirOp, generarId, nuevaOp, planificar, validarRegistro, vaciar } from "./offline/cola";
 import { red } from "./offline/red";
@@ -103,6 +104,8 @@ export async function guardarSueldo(valor) {
 }
 
 export async function cerrarSesion() {
+  if (esDemo()) return salirDemo(); // la sesión real, si la hay, no se toca
+
   const quien = email();
   try {
     await api.post("logout/");
