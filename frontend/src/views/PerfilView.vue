@@ -4,7 +4,7 @@ import Icono from "../components/Icono.vue";
 import { esDemo } from "../demo/session";
 import { avisar, cerrarSesion, descartarRechazada, estado, guardarSueldo, reintentarRechazada, sincronizar } from "../store";
 import { red } from "../offline/red";
-import { instalarApp, pwa } from "../pwa";
+import { instalarOExplicar, pwa } from "../pwa";
 import { mensajeError } from "../utils";
 
 defineProps({ oscuro: Boolean });
@@ -28,7 +28,7 @@ const ultimaActualizacion = computed(() =>
 );
 
 async function instalar() {
-  if (await instalarApp()) avisar("App instalada");
+  if (await instalarOExplicar()) avisar("App instalada");
 }
 
 function salir() {
@@ -174,11 +174,9 @@ async function enviarSueldo() {
       <p v-if="pwa.instalada" class="text-sm text-base-content/70">Ya tienes Mi Jornada instalada en este dispositivo.</p>
       <template v-else>
         <p class="text-sm text-base-content/70">Instálala para abrirla desde la pantalla de inicio, a pantalla completa y también sin conexión.</p>
-        <button v-if="pwa.puedeInstalar" class="btn btn-primary h-12 rounded-xl" @click="instalar">
+        <button class="btn btn-primary h-12 rounded-xl" @click="instalar">
           <Icono nombre="descargar" :tam="20" />Instalar app
         </button>
-        <p v-else-if="pwa.esIOS" class="text-sm">En iPhone o iPad: pulsa el botón Compartir y elige «Añadir a pantalla de inicio».</p>
-        <p v-else class="text-sm text-base-content/70">Si no ves el botón, busca «Instalar» o «Añadir a pantalla de inicio» en el menú del navegador.</p>
       </template>
     </section>
 

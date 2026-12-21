@@ -10,7 +10,7 @@ const botonCon = (texto) => () => [...document.querySelectorAll("main button")].
 
 const MENU = { el: primero('nav[aria-label="Navegación principal"]'), titulo: "Tus secciones", texto: "Hoy, Registros, Calendario, Estadísticas y Perfil: todo lo que tiene la app, a un toque.", lado: "top" };
 const NUEVO = { el: primero('button[aria-label="Añadir registro"]', "aside button.btn-primary"), titulo: "Añadir un registro", texto: "Apunta una jornada a mano: día, hora de entrada y salida, lugar y si hubo descanso para comer.", lado: "left" };
-const INSTALAR = { el: primero("[data-guia=instalar]"), titulo: "Instálala como app", texto: "Ábrela desde la pantalla de inicio, a pantalla completa y también sin conexión. Este paso solo aparece si tu dispositivo permite instalarla.", lado: "left" };
+const INSTALAR = { el: primero("[data-guia=instalar]"), titulo: "Instálala como app", texto: "Ábrela desde la pantalla de inicio, a pantalla completa y también sin conexión. Este paso desaparece cuando ya la has instalado.", lado: "left" };
 
 const GUIAS = {
   hoy: [

@@ -9,7 +9,8 @@ export const pwa = reactive({
   puedeInstalar: false, // el navegador permite instalarla ahora (Chrome, Edge, Android...)
   instalada: false,
   esIOS: /iphone|ipad|ipod/i.test(navigator.userAgent),
-  ayudaIOS: false, // enseñar el cuadro con los pasos para iPhone/iPad
+  esAndroid: /android/i.test(navigator.userAgent),
+  ayudaIOS: false, // enseñar el cuadro con los pasos para instalarla a mano
 });
 
 let eventoInstalacion = null;
@@ -43,13 +44,13 @@ export function iniciarPWA() {
   });
 }
 
-/** ¿Hay algo que ofrecer en el botón «Instalar»? (el aviso del navegador o, en iPhone/iPad, los pasos) */
-export const puedeOfrecerInstalacion = () => !pwa.instalada && (pwa.puedeInstalar || pwa.esIOS);
+/** El botón «Instalar» está siempre a la vista, salvo que la app ya esté instalada. */
+export const puedeOfrecerInstalacion = () => !pwa.instalada;
 
-/** Botón «Instalar»: lanza el aviso del navegador o, en iPhone/iPad, explica cómo hacerlo. */
+/** Botón «Instalar»: lanza el aviso del navegador o, si no lo hay, explica cómo hacerlo en este dispositivo. */
 export async function instalarOExplicar() {
   if (eventoInstalacion) return instalarApp();
-  if (pwa.esIOS) pwa.ayudaIOS = true;
+  pwa.ayudaIOS = true;
   return false;
 }
 
