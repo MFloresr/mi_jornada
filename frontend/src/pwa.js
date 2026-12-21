@@ -9,6 +9,7 @@ export const pwa = reactive({
   puedeInstalar: false, // el navegador permite instalarla ahora (Chrome, Edge, Android...)
   instalada: false,
   esIOS: /iphone|ipad|ipod/i.test(navigator.userAgent),
+  ayudaIOS: false, // enseñar el cuadro con los pasos para iPhone/iPad
 });
 
 let eventoInstalacion = null;
@@ -40,6 +41,16 @@ export function iniciarPWA() {
     pwa.puedeInstalar = false;
     pwa.instalada = true;
   });
+}
+
+/** ¿Hay algo que ofrecer en el botón «Instalar»? (el aviso del navegador o, en iPhone/iPad, los pasos) */
+export const puedeOfrecerInstalacion = () => !pwa.instalada && (pwa.puedeInstalar || pwa.esIOS);
+
+/** Botón «Instalar»: lanza el aviso del navegador o, en iPhone/iPad, explica cómo hacerlo. */
+export async function instalarOExplicar() {
+  if (eventoInstalacion) return instalarApp();
+  if (pwa.esIOS) pwa.ayudaIOS = true;
+  return false;
 }
 
 /** Abre el diálogo de instalación. Devuelve true si la persona aceptó. */
