@@ -1,5 +1,7 @@
 <script setup>
-import { computed } from "vue";
+import { computed, ref, watch } from "vue";
+import { hayGuia, iniciarGuia } from "../guia/guia";
+import { instalarOExplicar, puedeOfrecerInstalacion, pwa } from "../pwa";
 import BannerConexion from "./BannerConexion.vue";
 import Icono from "./Icono.vue";
 import Logo from "./Logo.vue";
@@ -15,6 +17,12 @@ const SECCIONES = [
   { id: "estadisticas", texto: "Estadísticas", icono: "grafico" },
   { id: "perfil", texto: "Perfil", icono: "usuario" },
 ];
+
+const ayudaIOS = ref(null);
+watch(() => pwa.ayudaIOS, (abrir) => {
+  if (abrir && !ayudaIOS.value?.open) ayudaIOS.value?.showModal();
+});
+const cerrarAyudaIOS = () => { pwa.ayudaIOS = false; };
 
 const inicial = computed(() => (estado.usuario?.nombre || "?").charAt(0).toUpperCase());
 </script>
@@ -39,7 +47,15 @@ const inicial = computed(() => (estado.usuario?.nombre || "?").charAt(0).toUpper
       <button class="btn btn-primary h-12 rounded-xl text-[15px]" @click="emit('nuevo')">
         <Icono nombre="mas" :tam="20" grosor="2.2" />Añadir registro
       </button>
-      <a href="#/perfil" class="mt-auto flex items-center gap-2.5 rounded-2xl bg-base-200 p-3.5">
+      <div class="mt-auto flex flex-col gap-1">
+        <button v-if="hayGuia(vista)" class="flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-base-content/80 hover:bg-base-200" @click="iniciarGuia(vista)">
+          <Icono nombre="ayuda" :tam="20" />Guía de esta pantalla
+        </button>
+        <button v-if="puedeOfrecerInstalacion()" data-guia="instalar" class="flex h-11 items-center gap-3 rounded-xl px-3 text-[15px] font-medium text-base-content/80 hover:bg-base-200" @click="instalarOExplicar">
+          <Icono nombre="descargar" :tam="20" />Instalar la app
+        </button>
+      </div>
+      <a href="#/perfil" class="flex items-center gap-2.5 rounded-2xl bg-base-200 p-3.5">
         <span class="flex size-9 items-center justify-center rounded-full bg-neutral font-bold text-neutral-content">{{ inicial }}</span>
         <span class="flex min-w-0 flex-col">
           <span class="truncate text-sm font-semibold">{{ estado.usuario?.nombre }}</span>
@@ -53,6 +69,22 @@ const inicial = computed(() => (estado.usuario?.nombre || "?").charAt(0).toUpper
       <slot />
     </div>
 
+    <!-- Ayuda (móvil): guía de la pantalla e instalación, encima del botón de añadir -->
+    <div class="fixed right-[5.5rem] bottom-[calc(6.5rem+env(safe-area-inset-bottom))] z-30 flex gap-2 md:hidden">
+      <button
+        v-if="puedeOfrecerInstalacion()"
+        data-guia="instalar"
+        class="btn btn-circle size-11 border-base-300 bg-base-100 shadow"
+        aria-label="Instalar la app"
+        @click="instalarOExplicar"
+      >
+        <Icono nombre="descargar" :tam="20" />
+      </button>
+      <button v-if="hayGuia(vista)" class="btn btn-circle size-11 border-base-300 bg-base-100 shadow" aria-label="Guía paso a paso de esta pantalla" @click="iniciarGuia(vista)">
+        <Icono nombre="ayuda" :tam="20" />
+      </button>
+    </div>
+
     <!-- Botón flotante (móvil) -->
     <button
       class="btn btn-circle fixed right-5 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-30 size-15 border-0 bg-neutral text-neutral-content shadow-lg md:hidden"
@@ -61,6 +93,21 @@ const inicial = computed(() => (estado.usuario?.nombre || "?").charAt(0).toUpper
     >
       <Icono nombre="mas" :tam="26" grosor="2.2" />
     </button>
+
+    <!-- Cómo instalar en iPhone/iPad (no hay botón de instalar en Safari) -->
+    <dialog ref="ayudaIOS" class="modal" aria-labelledby="ios-titulo" @close="cerrarAyudaIOS">
+      <div class="modal-box rounded-[20px]">
+        <h2 id="ios-titulo" class="font-display text-xl font-bold">Instala Mi Jornada en tu iPhone</h2>
+        <ol class="mt-3 list-decimal space-y-2 pl-5">
+          <li>Abre esta página en <strong>Safari</strong>.</li>
+          <li>Pulsa <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
+          <li>Elige <strong>«Añadir a pantalla de inicio»</strong> y confirma.</li>
+        </ol>
+        <p class="mt-3 text-sm text-base-content/70">Se abrirá como una app, a pantalla completa y también sin conexión.</p>
+        <form method="dialog" class="modal-action"><button class="btn btn-primary h-12 rounded-xl">Entendido</button></form>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button aria-label="Cerrar">cerrar</button></form>
+    </dialog>
 
     <!-- Barra inferior (móvil) -->
     <nav
