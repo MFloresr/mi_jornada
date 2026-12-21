@@ -94,14 +94,23 @@ const inicial = computed(() => (estado.usuario?.nombre || "?").charAt(0).toUpper
       <Icono nombre="mas" :tam="26" grosor="2.2" />
     </button>
 
-    <!-- Cómo instalar en iPhone/iPad (no hay botón de instalar en Safari) -->
+    <!-- Cómo instalar a mano (iPhone/iPad, Android o PC) cuando el navegador no ofrece el aviso -->
     <dialog ref="ayudaIOS" class="modal" aria-labelledby="ios-titulo" @close="cerrarAyudaIOS">
       <div class="modal-box rounded-[20px]">
-        <h2 id="ios-titulo" class="font-display text-xl font-bold">Instala Mi Jornada en tu iPhone</h2>
-        <ol class="mt-3 list-decimal space-y-2 pl-5">
+        <h2 id="ios-titulo" class="font-display text-xl font-bold">Instala Mi Jornada como app</h2>
+        <ol v-if="pwa.esIOS" class="mt-3 list-decimal space-y-2 pl-5">
           <li>Abre esta página en <strong>Safari</strong>.</li>
           <li>Pulsa <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
           <li>Elige <strong>«Añadir a pantalla de inicio»</strong> y confirma.</li>
+        </ol>
+        <ol v-else-if="pwa.esAndroid" class="mt-3 list-decimal space-y-2 pl-5">
+          <li>Abre esta página en <strong>Chrome</strong> (no desde dentro de WhatsApp, Instagram u otra app).</li>
+          <li>Pulsa el menú <strong>⋮</strong> de arriba a la derecha.</li>
+          <li>Elige <strong>«Instalar aplicación»</strong> o <strong>«Añadir a la pantalla de inicio»</strong>.</li>
+        </ol>
+        <ol v-else class="mt-3 list-decimal space-y-2 pl-5">
+          <li>Usa <strong>Chrome</strong> o <strong>Edge</strong>.</li>
+          <li>Pulsa el icono de instalar que sale a la derecha de la barra de direcciones, o el menú <strong>⋮</strong> y <strong>«Instalar…»</strong>.</li>
         </ol>
         <p class="mt-3 text-sm text-base-content/70">Se abrirá como una app, a pantalla completa y también sin conexión.</p>
         <form method="dialog" class="modal-action"><button class="btn btn-primary h-12 rounded-xl">Entendido</button></form>
