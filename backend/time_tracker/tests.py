@@ -135,6 +135,11 @@ class IATests(BaseAPITest):
         r, _ = self.llamar("algo", {"registros": [], "aviso": ""}, stop_reason="refusal")
         self.assertEqual(r.status_code, 502)
 
+    def test_salida_fuera_de_esquema(self):
+        r, cliente = self.llamar("algo", {"registros": [], "aviso": ""}, stop_reason="schema_enforcement_failed")
+        self.assertEqual(r.status_code, 502)
+        self.assertEqual(cliente.return_value.beta.messages.create.call_args.kwargs["model"], "claude-opus-5-6")
+
     def test_limite_diario(self):
         UsoIA.objects.create(usuario=self.user, dia=date(2026, 9, 23), peticiones=40)
         r, cliente = self.llamar("hoy de 8 a 17", {"registros": [], "aviso": ""})

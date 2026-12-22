@@ -92,7 +92,7 @@ def disponible():
 def _modelo(nombre_proveedor):
     return settings.IA_MODELO or {
         "gemini": "gemini-3.5-flash",
-        "claude": "claude-opus-5",
+        "claude": "claude-opus-5-6",
     }[nombre_proveedor]
 
 
@@ -221,7 +221,7 @@ def _pedir_a_claude(mensaje):
         logger.exception("Sin conexión con la API de Claude")
         raise IAError("No se pudo conectar con el asistente. Prueba de nuevo.")
 
-    if respuesta.stop_reason == "refusal":
+    if respuesta.stop_reason in ("refusal", "schema_enforcement_failed"):
         raise IAError("El asistente no ha podido procesar ese texto. Rellénalo a mano.")
     if respuesta.stop_reason == "max_tokens":
         raise IAError("El texto es demasiado largo. Escríbelo en partes más cortas.")
