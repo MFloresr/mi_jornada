@@ -352,7 +352,7 @@ Variables de entorno necesarias en Vercel:
 | `EMAIL_HOST_PASSWORD` | Contraseña de aplicación de esa cuenta de Gmail. |
 | `GEMINI_API_KEY` | Clave gratuita de Google AI Studio para el asistente de IA. Sin ninguna clave de IA, el asistente no aparece. |
 | `ANTHROPIC_API_KEY` | Opcional: clave de pago de Anthropic, si se prefiere Claude (solo se usa si no hay `GEMINI_API_KEY`). |
-| `IA_MODELO` | Opcional: modelo concreto (por defecto `gemini-3.5-flash` o `claude-opus-5`). |
+| `IA_MODELO` | Opcional: modelo concreto (por defecto `gemini-3.5-flash` o `claude-opus-5-6`). |
 | `IA_LIMITE_DIARIO` | Opcional: usos del asistente por usuario y día (por defecto 40). |
 
 Las migraciones no se ejecutan en el despliegue: lánzalas desde local con
