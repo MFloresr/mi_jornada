@@ -90,7 +90,7 @@ const lugares = (d) => [...new Set(d.registros.map((r) => r.lugar))].join(", ");
         <GraficoBarras :dias="barras" />
       </section>
 
-      <section aria-labelledby="t-recientes" class="flex flex-col gap-2.5 md:col-span-3">
+      <section aria-labelledby="t-recientes" class="flex min-w-0 flex-col gap-2.5 md:col-span-3">
         <div class="flex items-center justify-between">
           <h2 id="t-recientes" class="text-[17px] font-bold">Últimos días</h2>
           <div class="flex items-center gap-4">
